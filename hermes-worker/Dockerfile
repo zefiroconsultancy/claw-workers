@@ -29,8 +29,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # uv (fast Python package manager)
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
-# Beancount (v3)
-RUN uv pip install --system --no-cache beancount
+# Beancount (v3) + beanquery (bean-query CLI, separate in v3)
+RUN uv pip install --system --no-cache beancount beanquery
 
 # THORNode CLI
 COPY --from=thornode /usr/bin/thornode /usr/local/bin/thornode
